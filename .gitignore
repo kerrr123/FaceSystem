@@ -38,6 +38,11 @@ db_config.ini
 readme.txt
 exe_icon_from_*.png
 
+# 不随仓库提供的本地文档（保留在本机，仅从仓库移除）
+/人脸识别考勤系统_需求文档.md
+/人脸识别考勤系统_项目评审.pptx
+/人脸识别考勤系统_验收记录.md
+
 # IDE / 编辑器
 .qtcreator/
 .vscode/
