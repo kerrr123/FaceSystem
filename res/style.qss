@@ -1,0 +1,470 @@
+/* ============================================================================
+ *  style.qss —— 人脸识别考勤系统「现代浅色」主题
+ *  设计要点：
+ *    · 画布色 #F1F5F9 + 纯白圆角卡片（12px）+ 1px 浅边框，替代传统厚重边框；
+ *    · 主色 #2563EB 用于主操作按钮与选中态，语义色统一（成功绿/警告橙/危险红）；
+ *    · 页签做成圆角胶囊（pill），选中态主色填充，弱化传统 QTabWidget 的分页观感；
+ *    · 表格：无网格线、浅色表头、悬停/选中高亮，配合斑马纹提高可读性。
+ *  说明：本文件只描述外观，不改变任何控件名称与功能文案（验收用例不受影响）。
+ * ============================================================================ */
+
+/* ==================== 基础 ==================== */
+QWidget {
+    color: #0F172A;
+}
+QWidget#MainWindow,
+QDialog {
+    background: #F1F5F9;
+}
+
+/* ==================== 顶部标题栏 ==================== */
+QFrame#headerBar {
+    background: #FFFFFF;
+    border: none;
+    border-bottom: 1px solid #E2E8F0;
+}
+QLabel#appTitle {
+    font-size: 16pt;
+    font-weight: 600;
+    color: #0F172A;
+}
+QLabel#appSubtitle {
+    font-size: 9pt;
+    color: #94A3B8;
+}
+QLabel#userChip {
+    background: #EFF6FF;
+    color: #1D4ED8;
+    border: 1px solid #DBEAFE;
+    border-radius: 15px;
+    padding: 5px 14px;
+    font-weight: 600;
+}
+QLabel#clockLabel {
+    color: #64748B;
+    font-size: 9.5pt;
+}
+
+/* ==================== 卡片容器 ==================== */
+QFrame#card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+}
+QFrame#statCard {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+}
+QLabel#cardTitle {
+    font-size: 11pt;
+    font-weight: 600;
+    color: #1E293B;
+}
+QLabel#hintText {
+    color: #64748B;
+    font-size: 9pt;
+}
+QLabel#errorText {
+    color: #DC2626;
+    font-size: 9pt;
+}
+QLabel#successText {
+    color: #15803D;
+    font-size: 9pt;
+}
+QLabel#summaryLabel {
+    color: #475569;
+    font-weight: 600;
+}
+QLabel#todayChip {
+    background: #ECFDF5;
+    color: #15803D;
+    border: 1px solid #BBF7D0;
+    border-radius: 14px;
+    padding: 5px 14px;
+    font-weight: 600;
+}
+
+/* ==================== 按钮 ==================== */
+QPushButton {
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    padding: 6px 16px;
+    min-height: 20px;
+    color: #1E293B;
+}
+QPushButton:hover {
+    background: #F8FAFC;
+    border-color: #94A3B8;
+}
+QPushButton:pressed {
+    background: #E2E8F0;
+}
+QPushButton:disabled {
+    background: #F1F5F9;
+    color: #94A3B8;
+    border-color: #E2E8F0;
+}
+/* 主操作按钮（.ui 中通过动态属性 accent=true 标记） */
+QPushButton[accent="true"] {
+    background: #2563EB;
+    border: 1px solid #2563EB;
+    color: #FFFFFF;
+    font-weight: 600;
+}
+QPushButton[accent="true"]:hover {
+    background: #1D4ED8;
+    border-color: #1D4ED8;
+}
+QPushButton[accent="true"]:pressed {
+    background: #1E40AF;
+}
+QPushButton[accent="true"]:disabled {
+    background: #BFDBFE;
+    border-color: #BFDBFE;
+    color: #FFFFFF;
+}
+/* 危险操作（删除等） */
+QPushButton[danger="true"] {
+    background: #FFFFFF;
+    border: 1px solid #FCA5A5;
+    color: #DC2626;
+    font-weight: 600;
+}
+QPushButton[danger="true"]:hover {
+    background: #FEF2F2;
+    border-color: #EF4444;
+}
+/* 弱化操作（演示/维护） */
+QPushButton[flat="true"] {
+    background: transparent;
+    border: 1px solid transparent;
+    color: #64748B;
+}
+QPushButton[flat="true"]:hover {
+    background: #EEF2F7;
+    color: #1E293B;
+}
+/* 表格里的行内小按钮（重置密码） */
+QPushButton#rowButton {
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    border-radius: 6px;
+    color: #1D4ED8;
+    padding: 3px 10px;
+    font-size: 9pt;
+}
+QPushButton#rowButton:hover {
+    background: #DBEAFE;
+}
+
+/* ==================== 输入控件 ==================== */
+QLineEdit, QComboBox, QDateEdit, QTimeEdit, QSpinBox, QDoubleSpinBox {
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    padding: 6px 10px;
+    min-height: 20px;
+    selection-background-color: #BFDBFE;
+    selection-color: #0F172A;
+}
+QLineEdit:hover, QComboBox:hover, QDateEdit:hover, QTimeEdit:hover {
+    border-color: #94A3B8;
+}
+QLineEdit:focus, QComboBox:focus, QDateEdit:focus, QTimeEdit:focus, QSpinBox:focus {
+    border: 1px solid #2563EB;
+}
+QLineEdit:disabled, QComboBox:disabled, QDateEdit:disabled {
+    background: #F1F5F9;
+    color: #94A3B8;
+}
+QLineEdit[invalid="true"] {
+    border: 1px solid #EF4444;
+    background: #FEF2F2;
+}
+/* 去掉日期框的上下微调按钮，界面更干净（仍保留日历弹窗） */
+QDateEdit::up-button, QDateEdit::down-button,
+QTimeEdit::up-button, QTimeEdit::down-button, QSpinBox::up-button, QSpinBox::down-button {
+    width: 16px;
+    border: none;
+    background: transparent;
+}
+QComboBox QAbstractItemView {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    selection-background-color: #EFF6FF;
+    selection-color: #1D4ED8;
+    outline: none;
+    padding: 4px;
+}
+
+/* ==================== 单选按钮 ==================== */
+QRadioButton {
+    spacing: 7px;
+    color: #334155;
+}
+QRadioButton::indicator {
+    width: 15px;
+    height: 15px;
+    border-radius: 9px;
+    border: 2px solid #CBD5E1;
+    background: #FFFFFF;
+}
+QRadioButton::indicator:hover {
+    border-color: #93C5FD;
+}
+QRadioButton::indicator:checked {
+    border: 5px solid #2563EB;
+    background: #FFFFFF;
+}
+
+/* ==================== 页签（胶囊风格） ==================== */
+QTabWidget::pane {
+    border: none;
+    background: transparent;
+}
+QTabBar::tab {
+    background: #E7EDF5;
+    color: #475569;
+    padding: 8px 20px;
+    margin-right: 8px;
+    border-radius: 9px;
+    font-weight: 600;
+}
+QTabBar::tab:selected {
+    background: #2563EB;
+    color: #FFFFFF;
+}
+QTabBar::tab:hover:!selected {
+    background: #DCE6F2;
+    color: #1E293B;
+}
+
+/* ==================== 表格 ==================== */
+QTableWidget, QTableView {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    gridline-color: #F1F5F9;
+    selection-background-color: #DBEAFE;
+    selection-color: #0F172A;
+    alternate-background-color: #FAFBFC;
+}
+QHeaderView::section {
+    background: #F8FAFC;
+    color: #475569;
+    font-weight: 600;
+    padding: 8px 10px;
+    border: none;
+    border-bottom: 1px solid #E2E8F0;
+}
+QHeaderView::section:first {
+    border-top-left-radius: 10px;
+}
+QTableCornerButton::section {
+    background: #F8FAFC;
+    border: none;
+}
+QTableWidget::item {
+    padding: 6px 8px;
+    border-bottom: 1px solid #F1F5F9;
+}
+QTableWidget::item:selected {
+    background: #DBEAFE;
+    color: #0F172A;
+}
+
+/* ==================== 摄像头预览区 ==================== */
+QLabel#videoLabel {
+    background: #0B1220;
+    color: #94A3B8;
+    border: 1px solid #1E293B;
+    border-radius: 12px;
+    font-size: 10.5pt;
+}
+QFrame#statusCard {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+}
+
+/* ==================== 滚动条 ==================== */
+QScrollBar:vertical {
+    background: transparent;
+    width: 10px;
+    margin: 2px;
+}
+QScrollBar::handle:vertical {
+    background: #CBD5E1;
+    border-radius: 5px;
+    min-height: 30px;
+}
+QScrollBar::handle:vertical:hover {
+    background: #94A3B8;
+}
+QScrollBar:horizontal {
+    background: transparent;
+    height: 10px;
+    margin: 2px;
+}
+QScrollBar::handle:horizontal {
+    background: #CBD5E1;
+    border-radius: 5px;
+    min-width: 30px;
+}
+QScrollBar::add-line, QScrollBar::sub-line {
+    width: 0;
+    height: 0;
+    background: transparent;
+}
+QScrollBar::add-page, QScrollBar::sub-page {
+    background: transparent;
+}
+
+/* ==================== 提示与对话框 ==================== */
+QToolTip {
+    background: #0F172A;
+    color: #F8FAFC;
+    border: none;
+    padding: 6px 8px;
+}
+QMessageBox {
+    background: #FFFFFF;
+}
+QMessageBox QLabel {
+    color: #1E293B;
+    font-size: 10pt;
+}
+QMessageBox QPushButton {
+    min-width: 84px;
+    min-height: 20px;
+}
+
+/* ==================== 登录窗口 ==================== */
+QDialog#logon {
+    background: #FFFFFF;
+}
+QWidget#loginBrandPanel {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                                stop:0 #1E3A8A, stop:0.55 #2563EB, stop:1 #3B82F6);
+}
+QLabel#brandTitle {
+    color: #FFFFFF;
+    font-size: 20pt;
+    font-weight: 700;
+}
+QLabel#brandSubtitle {
+    color: #DBEAFE;
+    font-size: 10pt;
+}
+QLabel#brandFooter {
+    color: #BFDBFE;
+    font-size: 9pt;
+}
+QLabel#loginTitle {
+    font-size: 15pt;
+    font-weight: 600;
+    color: #0F172A;
+}
+QLabel#loginSubtitle {
+    color: #94A3B8;
+    font-size: 9pt;
+}
+QPushButton#loginButton {
+    background: #2563EB;
+    border: none;
+    border-radius: 9px;
+    color: #FFFFFF;
+    font-size: 11pt;
+    font-weight: 600;
+    min-height: 26px;
+}
+QPushButton#loginButton:hover {
+    background: #1D4ED8;
+}
+QPushButton#loginButton:pressed {
+    background: #1E40AF;
+}
+
+/* ==================== 主窗口：卡片容器（objectName 与 mainwindow.ui 对应）==================== */
+QFrame#videoCard, QFrame#formCard, QFrame#listCard,
+QFrame#recordFilterCard, QFrame#recordTableCard, QFrame#statFilterCard,
+QFrame#absentCard, QFrame#chartCard, QFrame#pwdCard {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+}
+QFrame#footerBar {
+    background: #FFFFFF;
+    border: none;
+    border-top: 1px solid #E2E8F0;
+}
+QWidget#bodyWidget {
+    background: transparent;
+}
+
+/* ==================== 主窗口：文字层级 ==================== */
+QLabel#appTitleLabel {
+    font-size: 16pt;
+    font-weight: 600;
+    color: #0F172A;
+}
+QLabel#appSubtitleLabel {
+    font-size: 9pt;
+    color: #94A3B8;
+}
+QLabel#formCardTitle, QLabel#empListTitle, QLabel#recordTitleLabel,
+QLabel#absentTitleLabel, QLabel#chartTitleLabel, QLabel#pwdTitleLabel {
+    font-size: 11pt;
+    font-weight: 600;
+    color: #1E293B;
+}
+QLabel#formCardHint, QLabel#faceHintLabel, QLabel#demoHintLabel,
+QLabel#pwdSubtitleLabel, QLabel#workTimeLabel, QLabel#dbStatusLabel {
+    color: #64748B;
+    font-size: 9pt;
+}
+QLabel#empNoFormLabel, QLabel#nameFormLabel, QLabel#genderFormLabel,
+QLabel#birthFormLabel, QLabel#hireFormLabel, QLabel#deptFormLabel,
+QLabel#initPwdFormLabel, QLabel#oldPwdFormLabel, QLabel#newPwdFormLabel,
+QLabel#confirmPwdFormLabel, QLabel#statDateLabel {
+    color: #334155;
+    font-weight: 600;
+}
+/* 顶部“当前登录用户”胶囊标签 */
+QLabel#userLabel {
+    background: #EFF6FF;
+    color: #1D4ED8;
+    border: 1px solid #DBEAFE;
+    border-radius: 15px;
+    padding: 5px 14px;
+    font-weight: 600;
+}
+/* 打卡页“今日已打卡 N 人”胶囊标签 */
+QLabel#todayLabel {
+    background: #ECFDF5;
+    color: #15803D;
+    border: 1px solid #BBF7D0;
+    border-radius: 14px;
+    padding: 5px 14px;
+    font-weight: 600;
+}
+/* 记录页汇总行 */
+QLabel#summaryLabel {
+    color: #475569;
+    font-weight: 600;
+}
+/* 表单/登录提示默认按“错误提示”处理，统一为危险红；
+   成功提示由代码动态 setStyleSheet 覆盖为绿色（局部样式优先于本表） */
+QLabel#empNoHintLabel, QLabel#userIdHintLabel, QLabel#errorLabel,
+QLabel#pwdHintLabel, QLabel#formMsgLabel {
+    color: #DC2626;
+    font-size: 9pt;
+}
+QLabel#recordEmptyLabel {
+    color: #64748B;
+    font-size: 9pt;
+}

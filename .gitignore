@@ -1,0 +1,50 @@
+# 构建产物（只忽略工程根目录的 build/ 与 bin/；tools/bin 下保留测试报告）
+/build/
+/bin/
+tools/build/
+Makefile
+Makefile.Debug
+Makefile.Release
+.qmake.stash
+
+# 可执行文件、运行库和安装包（体积大，不入库）
+*.exe
+*.dll
+*.debug
+*.o
+*.obj
+*.pdb
+*.ilk
+
+# OpenCV 二进制（体积大，需按 docs/第三方依赖与许可.md 自行准备）
+third_party/opencv452/
+third_party/*.log
+
+# 测试可执行文件与中间导出（保留 tools/bin 中的报告 .txt）
+tools/bin/*.exe
+tools/bin/*.dll
+tools/bin/*.xlsx
+tools/bin/*.obj
+tools/bin/*.pdb
+tools/pptx/
+
+# 数据库备份与本机配置
+备份.sql
+db_config.ini
+*.sql.gz
+*.sql.zip
+
+# 内部接手材料（若存在）
+readme.txt
+exe_icon_from_*.png
+
+# IDE / 编辑器
+.qtcreator/
+.vscode/
+.vs/
+*.user
+
+# 临时日志（docs/ 与 tools/bin 中的报告和截图需要保留，勿用 *.log 全局忽略）
+*.tmp
+qmake_log.txt
+make_log.txt
